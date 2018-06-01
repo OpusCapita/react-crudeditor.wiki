@@ -1,5 +1,3 @@
-## *model* Property
-
 Every view passes *model* property to external React Components it uses.  The property is designed for communication with CRUD Editor and is distinct for different views.  It's important to explicitly forward the property to children if they are designed to communicate with the editor. *model* property must never be modified by React Components.
 
 *model* property general structure:
