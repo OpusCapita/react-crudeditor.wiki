@@ -48,3 +48,9 @@ Value conversion is necessary for communication with a React Component rendering
 _UI Type_ has nothing to do with JavaScript types and defines a structure of any serializable data. By convention, **null** is considered to be _empty value_ for any _UI Type_. Thus any React Components displaying a field must have embedded empty value concept and be able to deal with null. 
 
 UI Types are defined in **render.value.type** of **searchableFields** and **formLayout** (see [[Model Definition]]'s **ui.search**, **ui.create**, **ui.edit** and **ui.show**)
+
+### Instance
+An object CRUD operations are performed upon. Each instance has three different representations in CRUD Editor:
+- **Persistent Instance** - an instance as stored on server.
+- **Form Instance** - an instance as displayed in Search/Create/Show/Edit Form. It is distint from Persistent Instance when a user modified the instance but has not saved changes yet.
+- **Formated Instance** - Form Instance with field values formated to [UI Type](#ui-type).
