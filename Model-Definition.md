@@ -1,5 +1,3 @@
-## Model Definition
-
 ### Object Structure
 
 Complete example of the model configuration file: [contracts model](https://github.com/OpusCapita/react-crudeditor/blob/master/src/demo/models/contracts/index.js).
@@ -612,7 +610,7 @@ props.type | Description | UI Type | Auto-convertable field types
 
 ### Default FieldInputComponents
 
-If you define just a [Field Type](#field-type) in [Model Definition](#model-definition)'s **model.fields.\<field name\>.type** (and omit any custom render in **searchableFields** and **formLayout**), the following components will be default for the fields:
+If you define just a [Field Type](#field-type) in Model Definition's **model.fields.\<field name\>.type** (and omit any custom render in **searchableFields** and **formLayout**), the following components will be default for the fields:
 
 #### Common mappings for all Views
 
@@ -654,7 +652,7 @@ Props:
 
 Name | Type | Necessity | Default | Description
 ---|---|---|---|---
-name | string | mandatory | - | Field name from [Model Definition](#model-definition)'s **ui.search().resultFields**
+name | string | mandatory | - | Field name from Model Definition's **ui.search().resultFields**
 instance | object | mandatory | - | Entity instance
 
 ### TabFormComponent
@@ -708,7 +706,7 @@ If View State is sliced, not given or `{}`, all not-mentioned properties retain 
 
 ### i18n Translations
 
-[Model Definition](#model-definition)'s **model.translations** object has translations for labels/messages defined in the model. Its shape should correspond to preferred format for [@opuscapita/i18n](https://github.com/OpusCapita/i18n) library.
+Model Definition's **model.translations** object has translations for labels/messages defined in the model. Its shape should correspond to preferred format for [@opuscapita/i18n](https://github.com/OpusCapita/i18n) library.
 
 Translation keys convention:
 
