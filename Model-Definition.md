@@ -557,14 +557,14 @@ Model Definition is an object describing an entity. It has the following structu
 
 ## FieldInputComponent
 
-Custom React Component for rendering [Formatted Instance](#formated-instance)'s field in Search Form or Create/Edit/Show Form.
+Custom React Component for rendering [[Formatted Instance|Terminology#instance]]'s field in Search Form or Create/Edit/Show Form.
 
 Props:
 
 Name | Type | Necessity | Default | Description
 ---|---|---|---|---
 readOnly | boolean | optional | false | Whether field value can be changed
-value | serializable | mandatory | - | [Persistent field](#persistent-field) value formated to appropriate [UI Type](#ui-type)
+value | serializable | mandatory | - | [Persistent field](#persistent-field) value formated to appropriate [[UI Type|Terminology#ui-type]]
 onChange | function | mandatory | - | Handler called when component's value changes.<pre><code class="javascript">function(&lt;serializable, new field value&gt;) &#123;<br />&nbsp;&nbsp;...<br />&nbsp;&nbsp;return;  // return value is ignored<br />&#125;</code></pre>
 onBlur | function | optional | - | Handler called when component loses focus.<pre><code class="javascript">function() &#123;<br />&nbsp;&nbsp;...<br />&nbsp;&nbsp;return;  // return value is ignored<br />&#125;</code></pre>
 
@@ -646,7 +646,7 @@ FIELD_TYPE_STRING_INTEGER | [BUILTIN_RANGE_INPUT](#builtin_range_input) | 'strin
 
 ### FieldRenderComponent
 
-Custom React component for rendering [Formated Instance](#formated-instance)'s [persistent](#persistent-field)/[composite](#composite-field) field value in Search Result listing.
+Custom React component for rendering [[Formated Instance|Terminology#instance]]'s [persistent](#persistent-field)/[composite](#composite-field) field value in Search Result listing.
 
 Props:
 
@@ -663,7 +663,7 @@ Props:
 
 Name | Type | Necessity | Default | Description
 ---|---|---|---|---
-viewName | string | mandatory | - | [View Name](#editorcomponent-propsviewname)
+viewName | string | mandatory | - | [[View Name|Editor component#viewname]]
 instance | object | mandatory | - | persistent instance
 [doTransition](#dotransition) | function | optional | - | [Editor State](#editor-state) change handler
 
@@ -675,15 +675,15 @@ Props:
 
 Name | Type | Necessity | Default | Description
 ---|---|---|---|---
-viewState | object | mandatory | - | Custom [View State](#editorcomponent-propsviewstate)
+viewState | object | mandatory | - | Custom [[View State|Editor component#viewstate]]
 [doTransition](#dotransition) | function | optional | - | [Editor State](#editor-state) change handler
 
 ### doTransition
 
 This handler is called when
 
- - active View changes its [State](#editorcomponent-propsviewstate), *name* argument is optional in such case;
- - another [View](#editorcomponent-propsviewname) must be displayed, *state* argument is optional in such case.
+ - active View changes its [[State|Editor component#viewstate]], *name* argument is optional in such case;
+ - another [[View|Editor component#viewname]] must be displayed, *state* argument is optional in such case.
 
 ```javascript
 function ({
@@ -699,8 +699,8 @@ Arguments:
 
 Name | Default | Description
 ---|---|---
-name | active View Name | To-be-displayed [View Name](#editorcomponent-propsviewname)
-state | `{}` | Full/sliced to-be-displayed [View State](#editorcomponent-propsviewstate)
+name | active View Name | To-be-displayed [[View Name|Editor component#viewname]]
+state | `{}` | Full/sliced to-be-displayed [[View State|Editor component#viewstate]]
 
 If View State is sliced, not given or `{}`, all not-mentioned properties retain their current values (or default values in case of initial View rendering).
 
