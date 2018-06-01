@@ -23,3 +23,28 @@ An actions to be perfomed on a button click (or menu item in Split button dropdo
 
 ### Persistent Field
 Entity attribute stored on server and returned as instance property by api.get() and api.search() calls. CRUD Editor does not necessarily knows about and works with all persistent fields, but only those listed in [[Model Definition]]'s **model.fields**.
+
+### Composite Field
+In contrast to a [Persistent field](#persistent-field), composite field is not stored on server and represents some combination of Persistent fields. It is only used for displaying an entity instance in Search Result listing.
+
+### Store State
+[[Redux store]] state of CRUD Editor. It must be serializable.
+
+### Editor State
+CRUD Editor state which may be saved and later restored by e.g. an application. It is a subset of Store State and contains information about active View [[Name|Editor component#viewname]]/[[State|Editor component#viewstate]]. See _EditorComponent_ [[onTransition|Editor component#ontransition]] for Editor State structure.
+
+### Field Type
+Field classification, "string" by default. There are [[standard types|Model definition#default-fieldinputcomponents]] as well as custom. A custom type can be any string, ex. "collection", "com.jcatalog.core.DateRange", etc. 
+
+There are [[default React Components|Model definition#embedded-fieldinputcomponents]] for displaying fields of standard types. Rendering of custom types fields requires specifying custom React Components (see [[FieldInputComponent|Model definition#fieldinputcomponent]] and [[FieldRenderComponent|Model definition#fieldrendercomponent]]) in [[Model Definition]]'s **ui.search**, **ui.create**, **ui.edit** and **ui.show**. 
+
+_Field Type_ has nothing to do with JavaScript types and defines a structure of any serializable data. By convention, **null** is considered to be _empty value_ for any _Field Type_. 
+
+Field Types are defined in [[Model Definition]]'s **model.fields**.
+
+### UI Type
+Value conversion is necessary for communication with a React Component rendering the field. Every field value is formated from its [Field Type](#field-type) to appropriate UI Type before sending to a React Component, and parsed from the UI Type back to its Field Type after the React Component modifies the value and returns it in onChange event handler. 
+
+_UI Type_ has nothing to do with JavaScript types and defines a structure of any serializable data. By convention, **null** is considered to be _empty value_ for any _UI Type_. Thus any React Components displaying a field must have embedded empty value concept and be able to deal with null. 
+
+UI Types are defined in **render.value.type** of **searchableFields** and **formLayout** (see [[Model Definition]]'s **ui.search**, **ui.create**, **ui.edit** and **ui.show**)
