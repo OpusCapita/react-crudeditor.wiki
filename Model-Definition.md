@@ -665,7 +665,7 @@ Name | Type | Necessity | Default | Description
 ---|---|---|---|---
 viewName | string | mandatory | - | [[View Name|Editor component#viewname]]
 instance | object | mandatory | - | persistent instance
-[doTransition](#dotransition) | function | optional | - | [[Editor State|Terminology#editor-state]] change handler
+[doTransition](#dotransition) | function | optional | - | [Editor State](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#editor-state) change handler
 
 ### ViewComponent
 
@@ -676,7 +676,7 @@ Props:
 Name | Type | Necessity | Default | Description
 ---|---|---|---|---
 viewState | object | mandatory | - | Custom [[View State|Editor component#viewstate]]
-[doTransition](#dotransition) | function | optional | - | [[Editor State|Terminology#editor-state]] change handler
+[doTransition](#dotransition) | function | optional | - | [Editor State](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#editor-state) change handler
 
 ### doTransition
 
