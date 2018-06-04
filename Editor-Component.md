@@ -62,7 +62,7 @@ error | Error page
 
 ### view.state
 
-Full/sliced State describing [props.view.name](#editorcomponent-propsviewname).  Its structure is determined by View it describes.
+Full/sliced State describing [props.view.name](#viewname).  Its structure is determined by View it describes.
 
 If View State is sliced, not given or `{}`, all not-mentioned properties have their default values.
 
