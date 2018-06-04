@@ -564,7 +564,7 @@ Props:
 Name | Type | Necessity | Default | Description
 ---|---|---|---|---
 readOnly | boolean | optional | false | Whether field value can be changed
-value | serializable | mandatory | - | [Persistent field](#persistent-field) value formated to appropriate [[UI Type|Terminology#ui-type]]
+value | serializable | mandatory | - | [[Persistent field|Terminology#persistent-field]] value formated to appropriate [[UI Type|Terminology#ui-type]]
 onChange | function | mandatory | - | Handler called when component's value changes.<pre><code class="javascript">function(&lt;serializable, new field value&gt;) &#123;<br />&nbsp;&nbsp;...<br />&nbsp;&nbsp;return;  // return value is ignored<br />&#125;</code></pre>
 onBlur | function | optional | - | Handler called when component loses focus.<pre><code class="javascript">function() &#123;<br />&nbsp;&nbsp;...<br />&nbsp;&nbsp;return;  // return value is ignored<br />&#125;</code></pre>
 
