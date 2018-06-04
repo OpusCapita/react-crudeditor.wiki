@@ -45,7 +45,7 @@ Editor component is a React component with the following props:
 Name | Default | Description
 ---|---|---
 view | {<br />&nbsp;&nbsp;name: "search",<br />&nbsp;&nbsp;state: {}<br />}| [View Name](#viewname) and full/sliced [View State](#viewstate)
-[onTransition](#ontransition) | - | [Editor State](#editor-state) transition handler
+[onTransition](#ontransition) | - | [Editor State](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#editor-state) transition handler
 [externalOperations](#externaloperations) | - | Function returning a set of [External Operations](#external-operation) handlers
 
 ### view.name
@@ -144,7 +144,7 @@ payload | -
 
 ### onTransition
 
-A transition handler to be called after [Editor State](#editor-state) changes to the one with "ready" status. Its only argument is [Editor State](#editor-state) object. Usually the function reflects [Editor State](#editor-state) to URL.  It may also change [Editor State](#editor-state) by rendering EditorComponent with new *props*.
+A transition handler to be called after [Editor State](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#editor-state) changes to the one with "ready" status. Its only argument is [Editor State](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#editor-state) object. Usually the function reflects [Editor State](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#editor-state) to URL.  It may also change [Editor State](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#editor-state) by rendering EditorComponent with new *props*.
 
 ```javascript
 function ({
