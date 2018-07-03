@@ -2,7 +2,22 @@
 
 Complete example of the model configuration file: [contracts model](https://github.com/OpusCapita/react-crudeditor/blob/master/src/demo/models/contracts/index.js).
 
-Model Definition is an object describing an entity. It has the following structure:
+Model Definition is an object describing an entity. It has the following shallow structure:
+
+```javascript
+const modelDefinition = {
+
+  model: { name, fields, validate, translations },
+
+  permissions: { crudOperations },
+
+  api: { get, search, delete, create, update },
+
+  ui: { Spinner, search, instanceLabel, create, edit, show, customOperations }
+}
+```
+
+Model Definition deep structure:
 
 ```javascript
 {
