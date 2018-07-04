@@ -6,24 +6,34 @@ Model Definition is an object describing an entity. It has the following shallow
 
 ```javascript
 const modelDefinition = {
-
-  model: { name, fields, validate, translations },
-
-  permissions: { crudOperations },
-
-  /*
-   * Methods for async operations.
-   * Each method returns a promise.  In case of failure it rejects to
-   * {
-   *   code: <whole number, error code>,
-   *   ?payload: <any, structure is defined by error code>
-   * }
-   */
-  api: { get, search, delete, create, update },
-
-  ui: { Spinner, search, instanceLabel, create, edit, show, customOperations }
+  model: {
+    name,
+    fields,
+    validate,
+    translations
+  },
+  permissions: {
+    crudOperations
+  },
+  api: {
+    get,
+    search,
+    delete,
+    create,
+    update
+  },
+  ui: {
+    search: () => ({ searchableFields, resultFields }),
+    create: { defaultNewInstance, formLayout },
+    edit: { formLayout },
+    show: { formLayout },
+    instanceLabel,
+    customOperations,
+    spinner
+  }
 }
 ```
+
 <details><summary><code>modelDefinition.model.name</summary>
 
 A required string (usually singular entity name), like `"contract"` or `"vehicle"`.
@@ -169,10 +179,10 @@ An example for functions:
 
 <details><summary><code>modelDefinition.api.get</summary>
 
-A required async function which accepts an entity instance id and returns a promise of the entity instance with all of its fields.
+A required async function which gets an entity instance by its Logical Key (usually id).
 
 ```javascript
-async function({
+function({
   instance: <object, an entity instance with at least Logical Key fields>
 }) {
   ...
@@ -181,7 +191,7 @@ async function({
 ```
 
 The promise
-- resolves with a single entity instance
+- resolves with the entity instance containing all of its fields
 
     ```javascript
     {
@@ -202,19 +212,173 @@ The promise
 ---
 </details>
 
-<details><summary><code>modelDefinition.api.search</summary>
+<details id="modeldefinition-api-search"><summary><code>modelDefinition.api.search</summary>
+
+A required async function which searches for entity instances by a criteria.
+
+```javascript
+function({
+  ?filter: {
+    <field name>: <serializable, filter value for the field>,
+    ...
+  },
+  ?sort: <string, sort field name>,
+  ?order: <"asc"|"desc", sort order>,
+  ?max: <natural number, search result limit>,
+  ?offset: <whole number, search result offset>
+}) {
+  ...
+  return <promise>;
+}
+```
+
+The promise
+- resolves with an object containing information about entity instances satisfying the criteria
+
+    ```javascript
+    {
+      instances: [{
+        <field name>: <serializable, field value>,
+        ...
+      }, ...],
+      totalCount: <whole number, total number of filtered entity instances>
+    }
+    ```
+
+- or rejects with an error
+
+    ```javascript
+    {
+      code: <whole number, error code>,
+      ?payload: <any, structure is defined by error code>
+    }
+    ```
+
 ---
 </details>
 
 <details><summary><code>modelDefinition.api.delete</summary>
+
+A required async function which deletes entity instances by their Logical Keys (usually ids).
+
+```javascript
+function({
+  instances: <array[object], entity instances with at least Logical Key fields>
+}) {
+  ...
+  return <promise>;
+}
+```
+
+The promise
+- resolves with an object containing information about deleted entities. In case of a failure deleting one or more instances, an optional `errors` property may be specified with an array of error objects. If error object format corresponds to Instance Validation Error, appropriately translated messages are displayed as Notifications. Errors array length may be different from the number of instances failed to be deleted.
+
+    ```javascript
+    {
+      count: <whole number, how many entity instances where actually deleted>,
+      ?errors: [<object>, ...]
+    }
+    ```
+
+- or rejects with an error
+
+    ```javascript
+    {
+      code: <whole number, error code>,
+      ?payload: <any, structure is defined by error code>
+    }
+    ```
+
 ---
 </details>
 
 <details><summary><code>modelDefinition.api.create</summary>
+
+A required async function which creates an entity instance.
+
+```javascript
+function({
+  instance: {
+    <field name>: <serializable, field value>,
+    ...
+  }
+}) {
+  ...
+   return <promise>;
+}
+```
+
+The promise
+- resolves with the entity instance as created on server-side
+
+    ```javascript
+    {
+      <field name>: <serializable, field value>,
+      ...
+    }
+    ```
+
+- or rejects with an error
+
+    ```javascript
+    {
+      code: <whole number, error code>,
+      ?payload: <any, structure is defined by error code>
+    }
+    ```
+
 ---
 </details>
 
 <details><summary><code>modelDefinition.api.update</summary>
+
+A required async function which modifies an existing entity instance.
+
+```javascript
+function({
+  instance: {
+    <field name>: <serializable, field value>,
+    ...
+  }
+}) {
+  ...
+   return <promise>;
+}
+```
+
+The promise
+- resolves with the entity instance as modified on server-side
+
+    ```javascript
+    {
+      <field name>: <serializable, field value>,
+      ...
+    }
+    ```
+
+- or rejects with an error
+
+    ```javascript
+    {
+      code: <whole number, error code>,
+      ?payload: <any, structure is defined by error code>
+    }
+    ```
+
+---
+</details>
+
+<details><summary><code>modelDefinition.ui.search().searchableFields</summary>
+
+An optional objects array describing a set of [Persistent fields](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field) which can a part of [search criteria](#modeldefinition-api-search).
+
+---
+</details>
+
+<details><summary><code>modelDefinition.ui.spinner</summary>
+
+An optional React component to be displayed instead of built-in spinner.
+
 ---
 </details>
 
