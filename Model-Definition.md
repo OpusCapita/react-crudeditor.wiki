@@ -212,7 +212,7 @@ The promise
 ---
 </details>
 
-<details id="modeldefinition-api-search-f"><summary><code>modelDefinition.api.search</summary>
+<details><summary><a name="modeldefinition-api-search-f" id="modeldefinition-api-search-f">modelDefinition.api.search</a></summary>
 
 A required async function which searches for entity instances by a criteria.
 
