@@ -34,7 +34,7 @@ const modelDefinition = {
 }
 ```
 
-<details><summary><code>modelDefinition.model.name</summary>
+<details><summary><code>modelDefinition.model.name</code></summary>
 
 A required string (usually singular entity name), like `"contract"` or `"vehicle"`.
 
@@ -113,7 +113,7 @@ Custom [Field Validation Error](#parsing-error-and-fieldinstance-validation-erro
 ---
 </details>
 
-<details><summary><code>modelDefinition.permissions.crudOperations</summary>
+<details><summary><code>modelDefinition.permissions.crudOperations</code></summary>
 
 A required object setting permissions for CRUD operations.
 
@@ -177,7 +177,7 @@ An example for functions:
 ---
 </details>
 
-<details><summary><code>modelDefinition.api.get</summary>
+<details><summary><code>modelDefinition.api.get</code></summary>
 
 A required async function which gets an entity instance by its Logical Key (usually id).
 
@@ -212,7 +212,7 @@ The promise
 ---
 </details>
 
-<details><summary><a name="modeldefinition-api-search-f" id="modeldefinition-api-search-f">modelDefinition.api.search</a></summary>
+<details><summary><a id="modeldefinition-api-search"><code>modelDefinition.api.search</code></a></summary>
 
 A required async function which searches for entity instances by a criteria.
 
@@ -257,7 +257,7 @@ The promise
 ---
 </details>
 
-<details><summary><code>modelDefinition.api.delete</summary>
+<details><summary><code>modelDefinition.api.delete</code></summary>
 
 A required async function which deletes entity instances by their Logical Keys (usually ids).
 
@@ -292,7 +292,7 @@ The promise
 ---
 </details>
 
-<details><summary><code>modelDefinition.api.create</summary>
+<details><summary><code>modelDefinition.api.create</code></summary>
 
 A required async function which creates an entity instance.
 
@@ -330,7 +330,7 @@ The promise
 ---
 </details>
 
-<details><summary><code>modelDefinition.api.update</summary>
+<details><summary><code>modelDefinition.api.update</code></summary>
 
 A required async function which modifies an existing entity instance.
 
@@ -368,9 +368,9 @@ The promise
 ---
 </details>
 
-<details><summary><code>modelDefinition.ui.search().searchableFields</summary>
+<details><summary><code>modelDefinition.ui.search().searchableFields</code></summary>
 
-An optional objects array describing a set of [Persistent fields](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field) which can a part of [search criteria](#modeldefinition-api-search-f).
+An optional objects array describing a set of [Persistent fields](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field) which can a part of [search criteria](#modeldefinition-api-search).
 
 ---
 </details>
