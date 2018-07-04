@@ -212,7 +212,7 @@ The promise
 ---
 </details>
 
-<details id="modeldefinition-api-search"><summary><code>modelDefinition.api.search</summary>
+<details id="modeldefinition-api-search-f"><summary><code>modelDefinition.api.search</summary>
 
 A required async function which searches for entity instances by a criteria.
 
@@ -370,7 +370,7 @@ The promise
 
 <details><summary><code>modelDefinition.ui.search().searchableFields</summary>
 
-An optional objects array describing a set of [Persistent fields](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field) which can a part of [search criteria](#modeldefinition-api-search).
+An optional objects array describing a set of [Persistent fields](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field) which can a part of [search criteria](#modeldefinition-api-search-f).
 
 ---
 </details>
