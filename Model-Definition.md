@@ -11,12 +11,214 @@ const modelDefinition = {
 
   permissions: { crudOperations },
 
+  /*
+   * Methods for async operations.
+   * Each method returns a promise.  In case of failure it rejects to
+   * {
+   *   code: <whole number, error code>,
+   *   ?payload: <any, structure is defined by error code>
+   * }
+   */
   api: { get, search, delete, create, update },
 
   ui: { Spinner, search, instanceLabel, create, edit, show, customOperations }
 }
 ```
+<details><summary><code>modelDefinition.model.name</summary>
 
+A required string (usually singular entity name), like `"contract"` or `"vehicle"`.
+
+---
+</details>
+
+<details><summary><code>modelDefinition.model.fields</code></summary>
+
+A required object describing model fields.
+
+```javascript
+{
+  <field name>: {
+
+    /*
+     * At least one field must have "unique" property set to true.
+     */
+    ?unique: <boolean, whether the field is a part of Logical Key, false by default>,
+
+    ?type: <string, field type (see corresponding "Terminology" section)>,
+
+    /*
+     * Constraints for field validation.
+     * Their allowed set and tuning parameters of each constraint depend on field type.
+     * Constraints are usually called after field input's "onBlur" event
+     * and before saving instance modifications.
+     */
+    ?constraints: {
+      ?max: <number|date, max length for strings or max value for dates/numbers>,
+      ?min: <number|date, min length for strings or min value for dates/numbers>,
+      ?required: <boolean, whether the field value can be empty>,
+      ?email: <boolean>,
+      ?matches: <regexp>,
+      ?url: <boolean>,
+
+      /*
+       * Custom field-validator returning boolean true in case of successful validation,
+       * or throwing an array of errors (or single error object) if validation failed.
+       */
+      ?validate(<serializable, field value>, <object, entity instance>) {
+        ...
+        throw [<Field Validation Error>, ...];
+        ...
+        return true;
+      }
+    }
+  },
+  ...
+}
+```
+
+---
+</details>
+
+<details><summary><code>modelDefinition.model.translations</code></summary>
+
+An optional object with translations for labels/messages defined in the model. Its shape should correspond to preferred format for <a href="https://github.com/OpusCapita/i18n">@opuscapita/i18n<a> library.
+
+Translation keys convention:
+
+Translation Target | Translation Key | Default translation
+---|---|---
+Model name (shown in the header) | `"model.name"` | `"model.name"`
+Model tab label | `"model.tab.<tab name>.label"` | `titleCase("<tab name>")`
+Model section label | `"model.section.<section name>.label"` | `titleCase("<section name>")`
+Model field label | `"model.field.<field name>.label"` | `titleCase("<field name>")`
+Model field hint | `"model.field.<field name>.hint"` | -
+Model field tooltip | `"model.field.<field name>.tooltip"` | -
+Custom [Field Validation Error](#parsing-error-and-fieldinstance-validation-error) | `"model.field.<field name>.error.<error id>"` | `error.message \|\| error.id`
+[Instance Validation Error](#parsing-error-and-fieldinstance-validation-error) | `"model.error.<error id>"` | `error.message \|\| <built-in error message>`
+
+**titleCase()** converts its arugment from camelcase to titlecase, ex. `titleCase("maxOrderValue") === "Max Order Value"`.
+
+[React context](https://reactjs.org/docs/context.html) *must* have `i18n` property with [I18nManager](https://github.com/OpusCapita/i18n) as its value.
+
+---
+</details>
+
+<details><summary><code>modelDefinition.permissions.crudOperations</summary>
+
+A required object setting permissions for CRUD operations.
+
+```javascript
+{
+  ?create: <boolean|function>, // false by default
+  ?edit: <boolean|function>, // false by default
+  ?delete: <boolean|function>, // false by default
+  ?view: <boolean|function>, // false by default
+}
+```
+
+At least one property must be set to `true` or defined as a function.
+
+In case of a boolean, a permission sets editor-wise user permission for a specific operation, ex.
+
+```javascript
+{
+  create: true,
+  delete: false,
+  ...
+}
+```
+
+In case of a function, a permission operates in two modes, depending on a number of function arguments:
+
+Mode name | Function arguments | Function return value 
+---|---|---
+global | - | sets editor-wise user permission for a specific operation
+per-instance | `<object, entity instance>` | sets instance-wise user permission for a specific operation
+
+Editor-wise permission is checked before instance-wise one, therefore if **global** premission is `false` then **per-instance** permission is ignored.
+
+If specified, `edit` and `delete` permission defined as a function *must* operate in both **global** and **per-instance** mode.
+
+If specified, `create` and `view` permission defined as a function *must* operate in **global** mode only.
+
+An example for functions:
+
+```javascript
+{
+  create: () => {
+    ...
+    return <boolean>; // editor-wise permission.
+  },
+  delete: ({ instance } = {}) => {
+    if (instance) {
+      // The function is called in "per-instance" mode.
+      ...
+      return <boolean>; // instance-wise permission.
+    } else {
+      // The function is called in "global" mode.
+      ...
+      return <boolean>; // editor-wise permission.
+    }
+  },
+  ...
+}
+```
+
+---
+</details>
+
+<details><summary><code>modelDefinition.api.get</summary>
+
+A required async function which accepts an entity instance id and returns a promise of the entity instance with all of its fields.
+
+```javascript
+async function({
+  instance: <object, an entity instance with at least Logical Key fields>
+}) {
+  ...
+  return <promise>;
+}
+```
+
+The promise
+- resolves with a single entity instance
+
+    ```javascript
+    {
+      <field name>: <serializable, field value>,
+      ...
+    }
+    ```
+
+- or rejects with an error
+
+    ```javascript
+    {
+      code: <whole number, error code>,
+      ?payload: <any, structure is defined by error code>
+    }
+    ```
+
+---
+</details>
+
+<details><summary><code>modelDefinition.api.search</summary>
+---
+</details>
+
+<details><summary><code>modelDefinition.api.delete</summary>
+---
+</details>
+
+<details><summary><code>modelDefinition.api.create</summary>
+---
+</details>
+
+<details><summary><code>modelDefinition.api.update</summary>
+---
+</details>
+
+<br/>
 Model Definition deep structure:
 
 ```javascript
