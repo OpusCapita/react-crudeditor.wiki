@@ -370,7 +370,67 @@ The promise
 
 <details><summary><code>modelDefinition.ui.search().searchableFields</code></summary>
 
-An optional objects array describing a set of [Persistent fields](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field) which can a part of [search criteria](#modeldefinition-api-search).
+An optional array of objects. It describes a set of [Persistent Fields](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field) included in [search criteria](#modeldefinition-api-search).
+
+```
+[{
+  name: <string, persistent field name>,
+
+  ?render: {
+    component: <FieldInputComponent|string>,
+    ?props: <object, the component props to overwrite defaults>,
+
+    ?value: {
+      ?propName: <string, a name of component prop with field value>,
+      ?type: <string, embedded UI Type (see corresponding "Terminology" section)>,
+
+      ?converter: {
+        format: value => <serializable>, // Field Type -> UI Type.
+        parse: value => <serializable>  // UI Type -> Field Type or throw an error.
+
+      }
+    }
+  }
+}, ...]
+```
+
+* `render` has a default for a [Persistent Fields](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field) of [standard Field Type](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#field-type):
+
+    ```
+    {
+      component: <string, id of default FieldInputComponent for displaying the Field Type>,
+
+      value: {
+        propName: "value",
+        type: <string, UI Type peculiar to the default FieldInputComponent>
+      }
+    }
+    ```
+
+    `render` has no default for a field of custom [Field Type](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#field-type), so it must be explicitly defined in such a case.
+
+* `render.component` is either [Custom FieldInputComponent](https://github.com/OpusCapita/react-crudeditor/wiki/Embedded-Components#custom-fieldinputcomponent) or string *id* of [Embedded FieldInputComponent](https://github.com/OpusCapita/react-crudeditor/wiki/Embedded-Components#embedded-fieldinputcomponent).
+
+* `render.value.type` is redundant for an [Embedded FieldInputComponent](https://github.com/OpusCapita/react-crudeditor/wiki/Embedded-Components#embedded-fieldinputcomponent), because [UI Type](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#ui-type) it works with is already known to CRUD Editor. When omitted for [Custom FieldInputComponent](https://github.com/OpusCapita/react-crudeditor/wiki/Embedded-Components#custom-fieldinputcomponent), [UI Type](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#ui-type) is considered to be unknown. In such a case
+
+    1. either define converter,
+    2. or unconverted (i.e. of Field Type) field value is sent to [FieldInputComponent](https://github.com/OpusCapita/react-crudeditor/wiki/Embedded-Components#fieldinputcomponent) and [FieldInputComponent](https://github.com/OpusCapita/react-crudeditor/wiki/Embedded-Components#fieldinputcomponent) is presupposed to return a value of [Field Type](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#field-type).
+
+    `render.value.type` is ignored when custom `render.value.converter` is defined.
+
+* `render.value.converter` is a custom converter which overwrites default converter, if any. There is a default converter when [Field Type](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#field-type) is known to CRUID Editor and
+
+    1. component is [Embedded FieldInputComponent](https://github.com/OpusCapita/react-crudeditor/wiki/Embedded-Components#embedded-fieldinputcomponent), or
+    2. component is [Custom FieldInputComponent](https://github.com/OpusCapita/react-crudeditor/wiki/Embedded-Components#custom-fieldinputcomponent) and `render.value.type` with [UI Type](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#ui-type) is specified.
+
+* `render.value.converter.parse` must throw an error if a value is invalid, i.e. cannot be converted to the Field Type.
+
+---
+</details>
+
+<details><summary><code>modelDefinition.ui.search().resultFields</code></summary>
+
+
 
 ---
 </details>
