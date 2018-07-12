@@ -1,15 +1,18 @@
 **Table of Content**
 
 - [FieldInputComponent](#fieldinputcomponent)
-  * [Embedded FieldInputComponents](#embedded-fieldinputcomponents)
-  * [Default FieldInputComponents](#default-fieldinputcomponents)
+  * [Custom FieldInputComponent](#custom-fieldinputcomponent)
+  * [Embedded FieldInputComponent](#embedded-fieldinputcomponent)
+  * [Default Embedded FieldInputComponents](#default-embedded-fieldinputcomponents)
 - [FieldRenderComponent](#fieldrendercomponent)
 - [TabFormComponent](#tabformcomponent)
 - [ViewComponent](#viewcomponent)
 
 # FieldInputComponent
 
-Custom React Component for rendering [Formatted Instance](#formated-instance)'s field in Search Form or Create/Edit/Show Form.
+## Custom FieldInputComponent
+
+A React Component for rendering [Formatted Instance](#formated-instance)'s field in Search Form or Create/Edit/Show Form.
 
 Props:
 
@@ -20,7 +23,7 @@ value | serializable | mandatory | - | [Persistent field](#persistent-field) val
 onChange | function | mandatory | - | Handler called when component's value changes.<pre><code class="javascript">function(&lt;serializable, new field value&gt;) &#123;<br />&nbsp;&nbsp;...<br />&nbsp;&nbsp;return;  // return value is ignored<br />&#125;</code></pre>
 onBlur | function | optional | - | Handler called when component loses focus.<pre><code class="javascript">function() &#123;<br />&nbsp;&nbsp;...<br />&nbsp;&nbsp;return;  // return value is ignored<br />&#125;</code></pre>
 
-# Embedded FieldInputComponents
+## Embedded FieldInputComponent
 
 In CRUD Editor here are two embedded FieldInputComponents:
 
@@ -60,11 +63,11 @@ props.type | Description | UI Type | Auto-convertable field types
 `integer` | Range input which accepts only numbers and `-` sign and formats using [i18n](https://github.com/OpusCapita/i18n).formatNumber | UI_TYPE_INTEGER_RANGE_OBJECT | FIELD_TYPE_STRING_INTEGER_RANGE, FIELD_TYPE_INTEGER_RANGE
 `decimal` | Range input which accepts only numbers and `-` sign and formats using [i18n](https://github.com/OpusCapita/i18n).formatDecimalNumber | UI_TYPE_DECIMAL_RANGE_OBJECT | FIELD_TYPE_STRING_DECIMAL_RANGE, FIELD_TYPE_DECIMAL_RANGE
 
-# Default FieldInputComponents
+## Default Embedded FieldInputComponents
 
 If you define just a [Field Type](#field-type) in [Model Definition](#model-definition)'s **model.fields.\<field name\>.type** (and omit any custom render in **searchableFields** and **formLayout**), the following components will be default for the fields:
 
-## Common mappings for all Views
+### Common mappings for all Views
 
 Field Type | Component | props.type
 ---|---|---
@@ -76,7 +79,7 @@ FIELD_TYPE_STRING_DATE_RANGE  | [BUILTIN_RANGE_INPUT](#builtin_range_input) | 'd
 FIELD_TYPE_STRING_DECIMAL_RANGE | [BUILTIN_RANGE_INPUT](#builtin_range_input) | 'string'
 FIELD_TYPE_STRING_INTEGER_RANGE | [BUILTIN_RANGE_INPUT](#builtin_range_input) | 'string'
 
-## Mappings specific to Create/Edit/Show View
+### Mappings specific to Create/Edit/Show View
 
 Field Type | Component | props.type
 ---|---|---
@@ -86,7 +89,7 @@ FIELD_TYPE_STRING_DATE  | [BUILTIN_INPUT](#builtin_input) | 'date'
 FIELD_TYPE_STRING_DECIMAL | [BUILTIN_INPUT](#builtin_input) | 'string'
 FIELD_TYPE_STRING_INTEGER | [BUILTIN_INPUT](#builtin_input) | 'string'
 
-## Mappings specific to Search View (searchable fields)
+### Mappings specific to Search View (searchable fields)
 
 Field Type | Component | props.type
 ---|---|---
