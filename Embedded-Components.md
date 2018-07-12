@@ -40,7 +40,7 @@ import { BUILTIN_INPUT, BUILTIN_RANGE_INPUT } from '@opuscapita/react-crudeditor
 
 Embedded FieldInputComponents also accept all props defined for [FieldInputComponent](#fieldinputcomponent).
 
-## BUILTIN_INPUT
+### BUILTIN_INPUT
 
 Singular input field.
 
@@ -52,7 +52,7 @@ props.type | Description | UI Type | Auto-convertable field types
 `integer` | Input which accepts only numbers and `-` sign and formats using [i18n](https://github.com/OpusCapita/i18n).formatNumber | UI_TYPE_INTEGER | FIELD_TYPE_STRING_INTEGER, FIELD_TYPE_INTEGER, FIELD_TYPE_BOOLEAN, FIELD_TYPE_STRING
 `decimal` | Input which accepts only numbers and `-` sign and formats using [i18n](https://github.com/OpusCapita/i18n).formatDecimalNumber | UI_TYPE_DECIMAL | FIELD_TYPE_STRING_DECIMAL, FIELD_TYPE_DECIMAL, FIELD_TYPE_BOOLEAN, FIELD_TYPE_STRING
 
-## BUILTIN_RANGE_INPUT
+### BUILTIN_RANGE_INPUT
 
 Range input field.
 
