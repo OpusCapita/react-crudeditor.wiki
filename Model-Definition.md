@@ -372,7 +372,7 @@ The promise
 
 An optional array of objects describing which [Persistent Fields](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field) should be included in [search criteria](#modeldefinition-api-search).
 
-By default, all [model.fields](#modeldefinition-model-fields) are used for building search criteria.
+By default, all [model.fields](#modeldefinition-model-fields) are used.
 
 ```
 [{
@@ -435,6 +435,8 @@ By default, all [model.fields](#modeldefinition-model-fields) are used for build
 An optional array of objects describing which fields should be displayed in Search Result listing. Each object from the array
 * either references [Persistent Field](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field) name defined in [model.fields](#modeldefinition-model-fields),
 * or defines [Composite Field](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#composite-field) name.
+
+By default, all [model.fields](#modeldefinition-model-fields) are used.
 
 ```javascript
 ?resultFields: [{
