@@ -52,5 +52,5 @@ UI Types are defined in **render.value.type** of **searchableFields** and **form
 ### Instance
 An object CRUD operations are performed upon. Each instance has three different representations in CRUD Editor:
 - **Persistent Instance** - an instance as stored on server.
-- **Form Instance** - an instance as displayed in Search/Create/Show/Edit Form. It is distint from Persistent Instance when a user modified the instance but has not saved changes yet.
-- **Formated Instance** - Form Instance with field values formated to [UI Type](#ui-type).
+- **Form Instance** - an instance as displayed in Search/Create/Show/Edit Form. It is distinct from Persistent Instance when a user modified the instance but has not saved changes yet.
+- <a id="formatted-instance"><b>Formatted Instance</b></a> - Form Instance with field values formatted to [UI Type](#ui-type).
