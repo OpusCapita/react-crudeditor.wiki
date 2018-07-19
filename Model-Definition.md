@@ -41,7 +41,7 @@ A required string (usually singular entity name), like `"contract"` or `"vehicle
 ---
 </details>
 
-<details><summary><code>modelDefinition.model.fields</code></summary>
+<details><summary><a id="modeldefinition-model-fields"><code>modelDefinition.model.fields</code></a></summary>
 
 A required object describing model fields.
 
@@ -430,7 +430,28 @@ An optional array of objects. It describes a set of [Persistent Fields](https://
 
 <details><summary><code>modelDefinition.ui.search().resultFields</code></summary>
 
+An optional array of objects describing which [persistent](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#persistent-field)/[composite](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#composite-field) fields should be displayed in Search Result listing. By default, all [model.fields](#modeldefinition-model-fields) are used.
 
+```javascript
+?resultFields: [{
+  name: <string, persistent or composite field name>,
+  ?sortable: <boolean, false by default>,
+  ?sortByDefault: <boolean, false by default>,
+  ?textAlignment: <"left"|"center"|"right">,
+  ?component: <FieldRenderComponent>
+}, ...]
+```
+
+Only one field may have `sortByDefault: true`.
+
+<a id="fieldrendercomponent"><b>FieldRenderComponent</b></a> is a React component for rendering [Formatted Instance](https://github.com/OpusCapita/react-crudeditor/wiki/Terminology#formatted-instance)'s field value in Search Result listing.
+
+Props:
+
+Name | Type | Necessity | Default | Description
+---|---|---|---|---
+name | string | mandatory | - | Field name from the above `resultFields` array
+instance | object | mandatory | - | Entity instance
 
 ---
 </details>
